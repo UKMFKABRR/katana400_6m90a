@@ -1,0 +1,5 @@
+# Move one or more Katana joints (incl. the gripper finger joints) to the given positions.
+# ROS 1 name of this field was "jointGoal"; ROS 2 requires snake_case field names.
+sensor_msgs/JointState joint_goal
+---
+---

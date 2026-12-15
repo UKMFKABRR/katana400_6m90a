@@ -1,0 +1,89 @@
+Katana 400 6M90G on ROS 2 Humble  (ROS 2 version of run_katana_ros-usb.txt)
+==========================================================================
+
+Build once (or after changing code):
+
+cd ~/katana_ros2_ws
+source /opt/ros/humble/setup.bash
+rosdep install --from-paths src --ignore-src -y
+colcon build --symlink-install
+
+
+On katana robot
+connect usb cable to PC
+
+In terminal 1:
+
+1-
+ip -br addr            (or: ifconfig -a)
+
+you will see result like this:
+enp2s0           DOWN
+enx02d29317ec0b  UP
+lo               UNKNOWN   127.0.0.1/8
+wlp3s0b1         UP
+
+2-
+sudo ip addr add 192.168.1.2/24 dev enx02d29317ec0b
+sudo ip link set enx02d29317ec0b up
+
+otherwise:
+
+sudo ip addr add 192.168.1.2/24 dev usb0
+
+(the old command also still works: sudo ifconfig enx02d29317ec0b 192.168.1.2)
+
+ping 192.168.1.1          (the Katana must answer)
+
+
+3-
+cd ~/katana_ros2_ws/
+source /opt/ros/humble/setup.bash
+source ~/katana_ros2_ws/install/setup.bash
+export KATANA_TYPE="katana_400_6m90G"
+ros2 launch katana katana.launch.py
+
+   add rviz:=true to see the arm in RViz2:
+ros2 launch katana katana.launch.py rviz:=true
+
+   NO ROBOT? simulated arm, everything else works the same:
+ros2 launch katana katana.launch.py simulation:=true rviz:=true
+----------------------------
+
+Connect usb camera to PC
+4-
+In terminal 2:
+
+source /opt/ros/humble/setup.bash
+source ~/katana_ros2_ws/install/setup.bash
+ros2 run auto_try1 try3                     //to run individual joints-fwd kinematics
+
+ros2 run auto_try1 katana_ripe_approach     //to move based on camera detection (RealSense + YOLO)
+   other YOLO weights:
+ros2 run auto_try1 katana_ripe_approach --ros-args -p model_path:=/home/<user>/YOLOv8/weights/1stBatch.pt
+
+   (rospack profile is not needed in ROS 2)
+
+
+5-In terminal 3:
+source /opt/ros/humble/setup.bash
+source ~/katana_ros2_ws/install/setup.bash
+ros2 run katana_teleop katana_teleop_key --ros-args --params-file ~/katana_ros2_ws/install/katana/share/katana/config/katana_arm_controllers.yaml
+
+   (or, opens its own xterm window:  ros2 launch katana_teleop katana_teleop_key.launch.py)
+
+
+others::
+-------------------------
+source ~/katana_ros2_ws/install/setup.bash && export KATANA_TYPE="katana_400_6m90G"
+
+source ~/katana_ros2_ws/install/setup.bash && export KATANA_TYPE="katana_400_6m90G" && ros2 launch katana katana.launch.py
+
+useful checks:
+ros2 node list
+ros2 action list
+ros2 topic echo /joint_states
+ros2 action send_goal /katana_arm_controller/joint_movement_action katana_msgs/action/JointMovement "{joint_goal: {name: [katana_motor1_pan_joint], position: [-2.0]}}"
+ros2 action send_goal /gripper_grasp_posture_controller control_msgs/action/GripperCommand "{command: {position: 0.3}}"     (open; -0.44 = close)
+ros2 service call /switch_motors_off std_srvs/srv/Empty      (CAREFUL: arm falls down)
+ros2 service call /switch_motors_on std_srvs/srv/Empty

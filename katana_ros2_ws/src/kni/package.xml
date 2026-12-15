@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>kni</name>
+  <version>2.0.0</version>
+  <description>
+    The third-party KNI (Katana Native Interface) 4.3.0 library for Neuronics Katana
+    robot arms, packaged for ROS 2. Use the katana package instead of calling KNI directly.
+  </description>
+  <maintainer email="rizz@todo.todo">Rizz</maintainer>
+  <author>Martin Günther (ROS 1 version)</author>
+  <license>GPL</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>boost</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

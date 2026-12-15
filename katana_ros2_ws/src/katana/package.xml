@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>katana</name>
+  <version>2.0.0</version>
+  <description>
+    ROS 2 (Humble) driver node for the Neuronics Katana arm (Katana 400 6M90G and similar),
+    ported from the ROS 1 katana_driver stack. Includes a simulation mode without hardware.
+  </description>
+  <maintainer email="rizz@todo.todo">Rizz</maintainer>
+  <author>Martin Günther (ROS 1 version)</author>
+  <license>GPL</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>std_srvs</depend>
+  <depend>sensor_msgs</depend>
+  <depend>control_msgs</depend>
+  <depend>trajectory_msgs</depend>
+  <depend>urdf</depend>
+  <depend>katana_msgs</depend>
+  <depend>kni</depend>
+  <depend>boost</depend>
+
+  <exec_depend>katana_description</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

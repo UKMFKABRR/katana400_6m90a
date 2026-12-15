@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>katana_teleop</name>
+  <version>2.0.0</version>
+  <description>Keyboard teleoperation for the Katana arm (ROS 2 port).</description>
+  <maintainer email="rizz@todo.todo">Rizz</maintainer>
+  <author>Martin Günther, Henning Deeken (ROS 1 version)</author>
+  <license>GPL</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>sensor_msgs</depend>
+  <depend>control_msgs</depend>
+  <depend>katana_msgs</depend>
+  <exec_depend>katana</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
