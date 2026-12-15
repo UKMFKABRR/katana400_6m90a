@@ -1,10 +1,27 @@
 # Katana 400 6M90G on ROS 2 Humble
 
-This is a ROS 2 (Humble, Ubuntu 22.04) port of the ROS 1 `katana_driver` stack
-(github.com/uos/katana_driver, commit 84b0ff3), with your own local changes and the `auto_try1` scripts.
-The ROS 1 workspace (`../katana_ws`) is left unchanged.
+This branch is a pure ROS 2 (Humble, Ubuntu 22.04) workspace: **the repository root is the colcon
+workspace**. It is a port of the ROS 1 `katana_driver` stack (github.com/uos/katana_driver, commit 84b0ff3)
+with the local Katana 400 6M90G changes and the `auto_try1` scripts. The old ROS 1 package
+`katana400_6m90a` is still on the `master` branch.
 
-See **run_katana_ros2-usb.txt** for the step-by-step commands (same steps as your ROS 1 file).
+## Install and build (fresh folder)
+
+```bash
+sudo apt install python3-colcon-common-extensions python3-rosdep python3-tk
+source /opt/ros/humble/setup.bash
+git clone -b ros2-humble https://github.com/UKMFKABRR/katana400_6m90a ~/katana_ros2_ws
+cd ~/katana_ros2_ws
+rosdep update && rosdep install --from-paths src --ignore-src -y
+colcon build --symlink-install
+source install/setup.bash
+```
+
+Clone into an **empty** folder and run `colcon build` in the repository root (the folder with `src/`).
+Do not clone it inside another workspace's `src/`, and do not keep a ROS 1 `katana_ws` inside this folder:
+colcon would then find every package twice. If an earlier attempt failed, delete `build/ install/ log/` first.
+
+See **run_katana_ros2-usb.txt** for the step-by-step run commands (same steps as the ROS 1 file).
 
 ## Packages
 
@@ -16,6 +33,8 @@ See **run_katana_ros2-usb.txt** for the step-by-step commands (same steps as you
 | `katana` | The driver node (C++, rclcpp). Same topics, actions and services as before, and the same KNI code paths. |
 | `katana_teleop` | Keyboard teleop (C++, rclcpp). |
 | `auto_try1` | `try3` and `katana_ripe_approach` (ament_python, rclpy). |
+| `katana_gui` | New: control panel, one slider per motor plus end-effector XYZ targets (IK). `ros2 launch katana_gui katana_gui.launch.py` |
+| `katana_motion` | New: motion programs (circle, figure 8, square) and teach & playback with brake release. `ros2 launch katana_motion katana_motion.launch.py` |
 
 ## Interfaces of the `katana` node (same names as in ROS 1)
 

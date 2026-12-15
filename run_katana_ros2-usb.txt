@@ -1,12 +1,16 @@
 Katana 400 6M90G on ROS 2 Humble  (ROS 2 version of run_katana_ros-usb.txt)
 ==========================================================================
 
-Build once (or after changing code):
+Install once (into an EMPTY folder; the repository root is the workspace):
 
-cd ~/katana_ros2_ws
 source /opt/ros/humble/setup.bash
-rosdep install --from-paths src --ignore-src -y
+git clone -b ros2-humble https://github.com/UKMFKABRR/katana400_6m90a ~/katana_ros2_ws
+cd ~/katana_ros2_ws
+rosdep update && rosdep install --from-paths src --ignore-src -y
 colcon build --symlink-install
+
+Rebuild after changing code:
+cd ~/katana_ros2_ws && colcon build --symlink-install
 
 
 On katana robot
@@ -71,6 +75,12 @@ source ~/katana_ros2_ws/install/setup.bash
 ros2 run katana_teleop katana_teleop_key --ros-args --params-file ~/katana_ros2_ws/install/katana/share/katana/config/katana_arm_controllers.yaml
 
    (or, opens its own xterm window:  ros2 launch katana_teleop katana_teleop_key.launch.py)
+
+
+GUIs (instead of step 3, they start the driver too):
+ros2 launch katana_gui katana_gui.launch.py            //move each motor / end effector XYZ
+ros2 launch katana_motion katana_motion.launch.py      //circle, figure 8, teach & playback
+   add simulation:=true to use them without the robot
 
 
 others::
